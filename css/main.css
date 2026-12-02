@@ -264,10 +264,12 @@ body.page-contact #hdr .h-ham span { background: #161616 !important; }
 .hero-tag {
   position: absolute;
   top: calc(114px + clamp(1.5rem, 4vw, 3.5rem)); /* clears fixed announcement bar + header */
+   bottom: clamp(1.5rem, 4vw, 3rem);
   left: clamp(1.25rem, 5vw, 4.5rem);
   z-index: 2;
   display: flex;
   flex-direction: column;
+   justify-content: space-between;
   font-family: 'Cormorant Garamond', Georgia, serif;
   color: #FCF8D0;
   pointer-events: none;
@@ -280,30 +282,21 @@ body.page-contact #hdr .h-ham span { background: #161616 !important; }
   line-height: 1.1;
   text-shadow: 0 1px 14px rgba(0,0,0,0.35);
 }
-/* "fashion forward" — faded, multicolour wash that melts into the sky,
-   echoing the painted lettering on the tops */
+/* "fashion forward" — moved to the lower left, same size and cream as
+   "Taking the Good News..."; "fashion" is faded so it blends into the
+photo, "forward" carries a stronger italic slant */
 .hero-tag-l2 {
   font-weight: 400;
-  font-size: clamp(2.6rem, 6.4vw, 6rem);
-  line-height: 1;
-  letter-spacing: 0.01em;
-  margin-top: 0.15em;
-  padding-left: 0.6em;
-  background: linear-gradient(100deg,
-    #FCF8D0 0%, #FCF8D0 22%,
-    #E9B872 42%, #A9CFD3 62%,
-    #E8B9C0 80%, #FCF8D0 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-  opacity: 0.72;
-  -webkit-mask-image: linear-gradient(100deg, #000 35%, rgba(0,0,0,0.5) 100%);
-  mask-image: linear-gradient(100deg, #000 35%, rgba(0,0,0,0.5) 100%);
+  font-size: clamp(1.35rem, 2.6vw, 2.4rem);
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  color: #FCF8D0;
+   text-shadow: 0 1px 14px rgba(0,0,0,0.35);
 }
-.hero-tag-l2 em { font-style: italic; font-weight: 300; }
+.hero-tag-l2 em { font-style: italic; font-weight: 300; color: rgba(252,248,208,0.55); }
+.hero-tag-l2 .fwd { font-style: italic; display: inline-block; transform: skewX(-8deg); }
 @media (max-width: 768px) {
-  .hero-tag-l2 { padding-left: 0.35em; opacity: 0.85; filter: drop-shadow(0 1px 10px rgba(0,0,0,0.25)); }
+  .hero-tag-l2 { filter: drop-shadow(0 1px 10px rgba(0,0,0,0.25)); }
 }
 /* ═══════════════════════════════════════════
    PAGE HEADER — inner pages
