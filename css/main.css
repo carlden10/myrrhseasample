@@ -245,7 +245,8 @@ body.page-contact #hdr .h-ham span { background: #161616 !important; }
 
 .hero img {
   width: 100%;
-  height: calc(100dvh - 114px);
+  min-height: calc(100dvh - 114px);
+   height: auto;
   object-fit: cover;
   object-position: center 60%;
   display: block;
@@ -254,7 +255,7 @@ body.page-contact #hdr .h-ham span { background: #161616 !important; }
 }
 
 @media (max-width: 768px) {
-  .hero img { height: 92dvh; }
+  .hero img { min-height: 92dvh; }
 }
 
 /* Hero tagline — cream to match the cream in the MERCANTILE logo mark */
@@ -896,7 +897,7 @@ photo, "forward" carries a stronger italic slant */
   .shop-filter { padding: 1.5rem; flex-wrap: wrap; }
   .ft-bot { flex-direction: column; gap: 0.5rem; text-align: center; }
   .fg-row { grid-template-columns: 1fr; gap: 1.5rem; }
-  .hero img { height: 92dvh; }
+  .hero img { min-height: 92dvh; }
 }
 @media (max-width: 480px) {
   .ft-g { grid-template-columns: 1fr; }
