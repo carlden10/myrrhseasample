@@ -896,11 +896,7 @@ photo, "forward" carries a stronger italic slant */
   .shop-filter { padding: 1.5rem; flex-wrap: wrap; }
   .ft-bot { flex-direction: column; gap: 0.5rem; text-align: center; }
   .fg-row { grid-template-columns: 1fr; gap: 1.5rem; }
-  .hero img {
-    min-height: 92dvh;
-    height: auto;
-    object-position: center 60%;
-  }
+  .hero img { height: 92dvh; }
 }
 @media (max-width: 480px) {
   .ft-g { grid-template-columns: 1fr; }
