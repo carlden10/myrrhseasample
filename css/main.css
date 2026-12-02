@@ -244,24 +244,16 @@ body.page-contact #hdr .h-ham span { background: #161616 !important; }
   overflow: hidden;
    padding-top: 114px;
 }
-.hero::before {
-   content: "";
-   position: absolute;
-   inset: 0;
-   background: url("../images/hero-pixel.jpg") center / cover no-repeat;
-   filter: blur(28px) brightness(0.8);
-   transform: scale(1.15)}
 
 .hero-frame {
    position: relative;
    z-index: 1;
-   aspect-ratio: 1732 / 1024;
-   width: min(100%, calc((100dvh - 114px) * 1732 / 1024));
-   margin: 0 auto}
+   width: 100%;
+   height: calc(100dvh - 114px);}
 .hero-frame img {
   width: 100%;
   height: 100%;
-   object-fit: cover;
+   object-fit: fill;
    display: block;
 }  
 
