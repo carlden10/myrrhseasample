@@ -239,24 +239,30 @@ body.page-contact #hdr .h-ham span { background: #161616 !important; }
    ═══════════════════════════════════════════ */
 .hero {
   width: 100%;
+   background: #20262e;
   position: relative;
   overflow: hidden;
 }
+.hero::before {
+   content: "";
+   position: absolute;
+   inset: 0;
+   background: url("../images/hero-pixel.jpg") center / cover no-repeat;
+   filter: blur(28px) brightness(0.8);
+   transform: scale(1.15)}
 
-.hero img {
+.hero-frame {
+   position: relative;
+   z-index: 1;
+   aspect-ratio: 1732 / 1024;
+   width: min(100%, calc((100dvh - 114px) * 1732 / 1024));
+   margin: 0 auto}
+.hero-frame img {
   width: 100%;
-  min-height: calc(100dvh - 114px);
-   height: auto;
-  object-fit: cover;
-  object-position: center 60%;
-  display: block;
-  animation: none;
-  transform: none;
-}
-
-@media (max-width: 768px) {
-  .hero img { min-height: 92dvh; }
-}
+  height: 100%;
+   object-fit: cover;
+   display: block;
+  
 
 /* Hero tagline — cream to match the cream in the MERCANTILE logo mark */
 .hero-tag {
@@ -266,7 +272,7 @@ body.page-contact #hdr .h-ham span { background: #161616 !important; }
   z-index: 2;
   display: flex;
   flex-direction: column;
-   ont-family: 'Cormorant Garamond', Georgia, serif;
+   font-family: 'Cormorant Garamond', Georgia, serif;
   color: #FCF8D0;
   pointer-events: none;
   max-width: calc(100% - 2.5rem);
@@ -897,8 +903,7 @@ photo, "forward" carries a stronger italic slant */
   .shop-filter { padding: 1.5rem; flex-wrap: wrap; }
   .ft-bot { flex-direction: column; gap: 0.5rem; text-align: center; }
   .fg-row { grid-template-columns: 1fr; gap: 1.5rem; }
-  .hero img { min-height: 92dvh; }
-}
+}  
 @media (max-width: 480px) {
   .ft-g { grid-template-columns: 1fr; }
   .prod-grid { grid-template-columns: 1fr; }
