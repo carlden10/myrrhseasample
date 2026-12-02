@@ -242,6 +242,7 @@ body.page-contact #hdr .h-ham span { background: #161616 !important; }
    background: #20262e;
   position: relative;
   overflow: hidden;
+   padding-top: 114px;
 }
 .hero::before {
    content: "";
@@ -262,13 +263,13 @@ body.page-contact #hdr .h-ham span { background: #161616 !important; }
   height: 100%;
    object-fit: cover;
    display: block;
-  
+}  
 
 /* Hero tagline — cream to match the cream in the MERCANTILE logo mark */
 .hero-tag {
   position: absolute;
-   bottom: clamp(1.5rem, 4vw, 3rem);
-  left: clamp(1.25rem, 5vw, 4.5rem);
+   bottom: 7%;
+  left: 4.5%;
   z-index: 2;
   display: flex;
   flex-direction: column;
