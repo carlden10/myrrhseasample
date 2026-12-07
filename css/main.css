@@ -272,10 +272,12 @@ body.page-contact #hdr .h-ham span { background: #161616 !important; }
   /* Line 2 is absolutely positioned, so it adds nothing to this block's
      height; with "bottom: 7%" alone, only line 1 is cleared and line 2
      hangs past the hero's bottom edge on shorter viewports, where .hero's
-     overflow:hidden clips it. Reserve line 2's full overhang (0.15em
-     margin-top + 1.1 line-height = 1.25 x its font-size) plus a small
+     overflow:hidden clips it. Reserve line 2's full overhang plus a small
      buffer, so the whole two-line block is what sits 7% above the hero
-     bottom at any viewport height. Horizontal anchoring is unchanged. */
+     bottom at any viewport height. (Line 2 now tucks up at top:84% of the
+     anchor, so its actual overhang below the anchor is ~1.08 x font-size,
+     inside this 1.25 x font-size + 8px reservation.) Horizontal anchoring
+     is unchanged. */
   padding-bottom: calc(1.25 * clamp(1.35rem, 2.6vw, 2.4rem) + 8px);
 }
 .hero-tag-l1 {
@@ -295,11 +297,14 @@ body.page-contact #hdr .h-ham span { background: #161616 !important; }
 /* "fashion forward" — on its own line below line 1, starting just past
    the end of "Taking the Good News..." (line 1's full width + 0.3em),
    tracking line 1 wherever it ends; same size and cream as line 1,
-   "fashion" faded so it blends into the photo */
+   "fashion" faded so it blends into the photo. top:84% (not 100%) tucks
+   line 2 up close under line 1: at top:100% the measured ink-to-ink
+   vertical gap was 12px at 1920 and 1440 widths; at 84% it is 5px at
+   both (measured in rendered Cormorant Garamond, 2026-12-07). */
 .hero-tag-l2 {
   position: absolute;
   left: calc(100% + 0.3em);
-  top: 100%;
+  top: 84%;
   font-weight: 400;
   font-size: clamp(1.35rem, 2.6vw, 2.4rem);
   line-height: 1.1;
