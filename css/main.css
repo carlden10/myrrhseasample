@@ -257,7 +257,9 @@ body.page-contact #hdr .h-ham span { background: #161616 !important; }
    display: block;
 }  
 
-/* Hero tagline — cream to match the cream in the MERCANTILE logo mark */
+/* Hero tagline — clean white (client Vinh 2026-12-07: the old cream
+   #FCF8D0 read yellowish to him, so line 1, line 2 and the faded
+   "fashion" are all white now) */
 .hero-tag {
   position: absolute;
    bottom: 7%;
@@ -266,7 +268,7 @@ body.page-contact #hdr .h-ham span { background: #161616 !important; }
   display: flex;
   flex-direction: column;
    font-family: 'Cormorant Garamond', Georgia, serif;
-  color: #FCF8D0;
+  color: #FFFFFF;
   pointer-events: none;
   max-width: calc(100% - 2.5rem);
   /* Line 2 is absolutely positioned, so it adds nothing to this block's
@@ -294,16 +296,21 @@ body.page-contact #hdr .h-ham span { background: #161616 !important; }
   display: inline-block;
   align-self: flex-start;
 }
-/* "fashion forward" — on its own line below line 1, starting just past
-   the end of "Taking the Good News..." (line 1's full width + 0.3em),
-   tracking line 1 wherever it ends; same size and cream as line 1,
-   "fashion" faded so it blends into the photo. top:84% (not 100%) tucks
-   line 2 up close under line 1: at top:100% the measured ink-to-ink
-   vertical gap was 12px at 1920 and 1440 widths; at 84% it is 5px at
-   both (measured in rendered Cormorant Garamond, 2026-12-07). */
+/* "fashion forward" — on its own line below line 1, shifted LEFT since
+   2026-12-07 (client Vinh): the word "forward" now starts directly
+   under the "..." of line 1. The offset was measured in rendered
+   Cormorant Garamond at 1440px and 390px widths: with the old
+   calc(100% + 0.3em), "forward" sat 4.68em too far right at BOTH
+   widths (175.3px at 1440, 90.4px at 390), so the anchor is now
+   calc(100% - 4.38em), which puts forward's left edge on the
+   ellipsis's left edge (verified within ~1px at both widths).
+   Same size and white as line 1, "fashion" faded so it blends into
+   the photo. top:84% (not 100%) tucks line 2 up close under line 1:
+   at top:100% the measured ink-to-ink vertical gap was 12px at 1920
+   and 1440 widths; at 84% it is 5px at both. */
 .hero-tag-l2 {
   position: absolute;
-  left: calc(100% + 0.3em);
+  left: calc(100% - 4.38em);
   top: 84%;
   font-weight: 400;
   font-size: clamp(1.35rem, 2.6vw, 2.4rem);
@@ -311,15 +318,16 @@ body.page-contact #hdr .h-ham span { background: #161616 !important; }
   letter-spacing: 0.04em;
    margin-top: 0.15em;
   white-space: nowrap;
-  color: #FCF8D0;
+  color: #FFFFFF;
    text-shadow: 0 1px 14px rgba(0,0,0,0.35);
 }
-.hero-tag-l2 em { font-style: italic; font-weight: 300; color: rgba(252,248,208,0.28); }
+.hero-tag-l2 em { font-style: italic; font-weight: 300; color: rgba(255,255,255,0.28); }
 .hero-tag-l2 .fwd { font-style: normal; font-weight: 500; }
 @media (max-width: 768px) {
   /* Line 2 keeps the SAME absolute anchor as desktop at every width:
-     it starts just past the end of line 1 (left: 100% + 0.3em of the
-     shrink-wrapped anchor). The old mobile fallback (position: static
+     left: calc(100% - 4.38em) of the shrink-wrapped anchor, so
+     "forward" starts under line 1's "..." on phones too (the em
+     offset scales with the font, verified at 390px). The old mobile fallback (position: static
      with a fixed padding-left: 4.95em indent) put line 2 under the
      MIDDLE of line 1 on phones — that was the bug Carl flagged
      2026-12-07. To stop the anchored line 2 overflowing the right
