@@ -317,13 +317,20 @@ body.page-contact #hdr .h-ham span { background: #161616 !important; }
 .hero-tag-l2 em { font-style: italic; font-weight: 300; color: rgba(252,248,208,0.28); }
 .hero-tag-l2 .fwd { font-style: normal; font-weight: 500; }
 @media (max-width: 768px) {
-  /* small screens: the absolute offset would overflow, so line 2 falls
-     back to normal flow under line 1 with the previous fixed indent */
-  /* on mobile line 2 is back in normal flow, so the block's height
-     already includes it and no reserved clearance is needed */
-  .hero-tag { padding-bottom: 0; }
-  .hero-tag-anchor { display: block; }
-  .hero-tag-l2 { position: static; display: block; padding-left: 4.95em; white-space: normal; filter: drop-shadow(0 1px 10px rgba(0,0,0,0.25)); }
+  /* Line 2 keeps the SAME absolute anchor as desktop at every width:
+     it starts just past the end of line 1 (left: 100% + 0.3em of the
+     shrink-wrapped anchor). The old mobile fallback (position: static
+     with a fixed padding-left: 4.95em indent) put line 2 under the
+     MIDDLE of line 1 on phones — that was the bug Carl flagged
+     2026-12-07. To stop the anchored line 2 overflowing the right
+     edge on narrow screens, the tagline font scales with the viewport
+     below ~436px (min(1.35rem, 4.95vw)); at 436px and up the size is
+     the same 1.35rem as before, and nothing else changes. Line 2 is
+     absolutely positioned again here, so the base .hero-tag
+     padding-bottom reservation (which clears line 2's overhang above
+     the hero's bottom edge) applies as-is — no override. */
+  .hero-tag-l1, .hero-tag-l2 { font-size: min(1.35rem, 4.95vw); }
+  .hero-tag-l2 { filter: drop-shadow(0 1px 10px rgba(0,0,0,0.25)); }
 }
 /* ═══════════════════════════════════════════
    PAGE HEADER — inner pages
