@@ -1,0 +1,62 @@
+name: Boat proof (one-off)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Build before/after proof
+        run: |
+          git show 43a3daa:images/hero-pixel.jpg > /tmp/before.jpg
+          python3 -m pip install --quiet pillow
+          python3 - <<'PY'
+          from PIL import Image, ImageDraw, ImageFont
+          import os
+          before = Image.open('/tmp/before.jpg').convert('RGB')
+          after = Image.open('images/hero-pixel.jpg').convert('RGB')
+          assert before.size == after.size == (1732, 1024)
+          font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 34)
+          small = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 24)
+          W, pad, gap = 860, 24, 24
+          full_h = round(1024 * W / 1732)
+          crop_box = (1000, 850, 1420, 1024)
+          crop_w, crop_h = W, round((crop_box[3] - crop_box[1]) * W / (crop_box[2] - crop_box[0]))
+          H = pad + 52 + full_h + 16 + 40 + crop_h + pad
+          canvas = Image.new('RGB', (pad * 2 + W * 2 + gap, H), (18, 18, 18))
+          d = ImageDraw.Draw(canvas)
+          for i, (img, label, sub, by) in enumerate([
+              (before, 'BEFORE', 'boat y 956-995', 956),
+              (after, 'AFTER  (+12px down)', 'boat y 968-1007', 968)]):
+              x = pad + i * (W + gap)
+              d.text((x, pad), label, font=font, fill=(255, 255, 255))
+              y = pad + 52
+              canvas.paste(img.resize((W, full_h)), (x, y))
+              y += full_h + 16
+              d.text((x, y), 'Boat area enlarged (same crop/scale) - ' + sub, font=small, fill=(255, 210, 120))
+              y += 40
+              crop = img.crop(crop_box).resize((crop_w, crop_h), Image.LANCZOS)
+              canvas.paste(crop, (x, y))
+              sx = crop_w / (crop_box[2] - crop_box[0])
+              sy = crop_h / (crop_box[3] - crop_box[1])
+              bx0 = x + (1168 - crop_box[0]) * sx
+              bx1 = x + (1243 - crop_box[0]) * sx
+              by0 = y + (by - crop_box[1]) * sy
+              by1 = y + (by + 39 - crop_box[1]) * sy
+              d.rectangle([bx0, by0, bx1, by1], outline=(255, 60, 60), width=3)
+          os.makedirs('proof', exist_ok=True)
+          out = 'proof/boat-down-before-after-20261214-2239.png'
+          canvas.save(out)
+          print('saved', out, canvas.size)
+          PY
+      - name: Commit proof
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add proof/boat-down-before-after-20261214-2239.png
+          git commit -m 'Boat down before/after proof'
+          git push
