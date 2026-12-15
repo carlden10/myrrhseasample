@@ -10,15 +10,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - run: pip install pillow -q
+      - run: git show 43a3daa:images/hero-pixel.jpg > /tmp/before.jpg
       - run: |
           python3 - << 'PY'
           from PIL import Image, ImageDraw, ImageFont
           from datetime import datetime
           from zoneinfo import ZoneInfo
           import os
-          before = Image.open('proof/_before-boat.png').convert('RGB')
-          after = Image.open('proof/_after-boat.png').convert('RGB')
+          before = Image.open('/tmp/before.jpg').convert('RGB')
+          after = Image.open('images/hero-pixel.jpg').convert('RGB')
           assert before.size == after.size
           w0, h0 = before.size
           bp, ap = before.load(), after.load()
@@ -47,11 +50,11 @@ jobs:
           print('boat columns', x0, x1, 'before hull bottom', bb, 'after hull bottom', ab)
           assert bb and ab and ab - bb >= 8, (bb, ab)
           W = 880; img_h = round(h0*W/w0); pad = 24; gap = 24; label_h = 54; y = pad + label_h
-          canvas = Image.new('RGB', (pad*2 + W*2 + gap, y + img_h + pad), (17,17,17))
+          canvas = Image.new('RGB', (pad*2 + W*2 + gap, y + img_h + pad), (18,18,18))
           canvas.paste(before.resize((W, img_h), Image.LANCZOS), (pad, y))
           canvas.paste(after.resize((W, img_h), Image.LANCZOS), (pad+W+gap, y))
           d = ImageDraw.Draw(canvas)
-          font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 40)
+          font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 36)
           d.text((pad, pad), 'BEFORE', font=font, fill=(255,255,255))
           d.text((pad+W+gap, pad), 'AFTER', font=font, fill=(255,255,255))
           cy = y + round(bb*img_h/h0)
