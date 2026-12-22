@@ -1,0 +1,24 @@
+name: Generate favicon from logo
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - images/newlogo.png
+permissions:
+  contents: write
+jobs:
+  favicon:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Crop square site mark from logo
+        run: |
+          convert images/newlogo.png -crop 258x258+0+0 +repage -background white -flatten -resize 512x512 favicon.png
+          convert favicon.png -define icon:auto-resize=64,48,32,16 favicon.ico
+      - name: Commit favicon
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add favicon.png favicon.ico
+          git diff --cached --quiet || git commit -m "Generate favicon from logo"
+          git push
