@@ -1027,3 +1027,99 @@ body.page-contact #hdr .h-ham span { background: #161616 !important; }
 @media (prefers-reduced-motion: reduce) {
   .pc-stack img, .pc-track { transition: none; }
 }
+
+
+/* ============================================================
+   MOBILE MIRRORED (phone + tablet/iPad)
+   Same 3 clothing-row animations as desktop:
+   row 1 hover-swap (tap on touch), row 2 slideshow
+   (arrows/dots/swipe), row 3 auto-fade; plus the auto-
+   scrolling Tops strip and draggable Discover carousel.
+   Only scale/spacing changes so nothing is edge-to-edge,
+   clipped or overlapping at ~390px or ~768-1024px.
+   ============================================================ */
+html,body{overflow-x:clip;}
+img{max-width:100%;}
+.pc:focus-within .pc-plus{opacity:1;}
+.pc:focus-within .pc-sizes{transform:translateY(0);}
+.pc:focus-within .pc-dots{bottom:3.6rem;}
+.strip-runner:active{animation-play-state:paused;}
+.h-scroll{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;}
+
+/* ---- Tablet / iPad: mirror desktop 3-across grid ---- */
+@media(max-width:1100px){
+ .hdr-g{padding:16px 28px;}
+ .hn-l{gap:20px;} .hn-r{gap:18px;}
+ .hn-l a,.hn-r a,.hn-r button{font-size:11.5px;letter-spacing:.12em;white-space:nowrap;}
+ .hdr-logo img{height:56px;max-width:270px;}
+ .s-head{padding:56px 40px 26px;}
+ .prod-grid{grid-template-columns:repeat(3,1fr);gap:28px 24px;padding:0 40px;}
+ .pc{padding-bottom:40px;min-width:0;}
+ .pc-info{padding-top:16px;gap:12px;}
+ .pc-name{font-size:13px;} .pc-price{font-size:13px;}
+ .strip-wrap{margin-top:120px;}
+ .strip-head{padding:0 40px 28px;}
+ .strip-runner{gap:18px;padding:0 20px;}
+ .strip-panel{width:40vw;min-width:0;height:min(64vh,560px);min-height:430px;}
+ .disc{padding:80px 40px 30px;}
+ .h-scroll{padding:0 40px 60px;scroll-padding-left:40px;}
+ .h-track{gap:32px;}
+ .h-track .pc{width:min(330px,42vw);}
+ .cin{padding:110px 40px 100px;}
+ footer{padding:70px 40px 36px;}
+}
+
+/* ---- Phone: 2-across grid, same animations, readable ---- */
+@media(max-width:640px){
+ .ann{padding:9px 12px;}
+ .ann-msg{font-size:10px;letter-spacing:.07em;}
+ .hdr-g{padding:12px 18px;gap:12px;}
+ .hdr-logo img{height:44px;max-width:190px;}
+ .hn-r{gap:14px;} .hn-r a,.hn-r button{font-size:11px;letter-spacing:.1em;}
+ .hero{padding-top:8px;}
+ .hero-frame{height:min(78dvh,640px);min-height:440px;}
+ .s-head{padding:44px 20px 20px;gap:14px;}
+ .s-head h2{font-size:30px;}
+ .prod-grid{grid-template-columns:repeat(2,1fr);gap:26px 16px;padding:0 20px;}
+ .pc{padding-bottom:30px;}
+ .pc-info{padding-top:13px;gap:8px;}
+ .pc-name{font-size:12px;line-height:1.35;}
+ .pc-price{font-size:12px;}
+ .demo-tag{top:.55rem;left:.55rem;font-size:8.5px;letter-spacing:.1em;padding:3px 6px;max-width:calc(100% - 3.4rem);}
+ .pc-plus{top:.55rem;right:.55rem;width:30px;height:30px;}
+ .pc-arrow{width:32px;height:32px;font-size:20px;}
+ .pc-arrow.prev{left:.5rem;} .pc-arrow.next{right:.5rem;}
+ .pc-sizes{gap:3px;padding:8px 6px;}
+ .pc-sz{padding:4px 6px;font-size:10.5px;}
+ .strip-wrap{margin-top:84px;}
+ .strip-head{padding:0 20px 22px;}
+ .strip-runner{gap:14px;padding:0 16px;}
+ .strip-panel{width:72vw;min-width:0;height:min(60vh,500px);min-height:380px;}
+ .disc{padding:64px 20px 24px;}
+ .disc-h{flex-wrap:wrap;gap:10px 18px;}
+ .h-scroll{padding:0 20px 48px;scroll-padding-left:20px;}
+ .h-track{gap:18px;}
+ .h-track .pc{width:min(290px,70vw);}
+ .cin{padding:84px 20px 76px;}
+ footer{padding:60px 20px 32px;}
+ .ft-g{grid-template-columns:1fr;gap:36px;}
+ .ft-bot{flex-direction:column;gap:10px;text-align:center;}
+}
+
+/* ---- Touch (phone + iPad): desktop hover state, always reachable ----
+   Plus + size strip shown like desktop hover; dots lifted above the
+   size strip so nothing overlaps; arrows visible; tap swaps row 1. */
+@media(hover:none){
+ .pc-plus{opacity:1;}
+ .pc-sizes{transform:translateY(0);}
+ .pc-dots,.pc:hover .pc-dots{bottom:3.6rem;}
+ .pc-arrow{opacity:.92;}
+ .demo-tag{font-size:0;}
+ .demo-tag::after{content:attr(data-touch);font-size:8.5px;letter-spacing:.1em;}
+}
+@media(prefers-reduced-motion:reduce){
+ .strip-runner{animation:none;}
+ .strip-wrap{overflow-x:auto;}
+}
+@media(hover:none){.pc[data-mode="hover"] .demo-tag::after{content:"TAP TO SWAP";}.pc[data-mode="slider"] .demo-tag::after{content:"SWIPE / ARROWS";}.pc[data-mode="fade"] .demo-tag::after{content:"AUTO-FADE";}}
+.h-scroll{touch-action:pan-y;}
