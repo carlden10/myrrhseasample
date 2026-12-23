@@ -14,11 +14,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: Generate favicon.png and favicon.ico from favicon.svg
         run: |
-          python3 -m pip install --quiet cairosvg pillow
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq librsvg2-bin fonts-noto-color-emoji fonts-dejavu-core
+          python3 -m pip install --quiet pillow
+          rsvg-convert -w 512 -h 512 favicon.svg -o favicon.png
           python3 - <<'PY'
-          import cairosvg
           from PIL import Image
-          cairosvg.svg2png(url='favicon.svg', write_to='favicon.png', output_width=512, output_height=512)
           im = Image.open('favicon.png').convert('RGBA')
           assert im.size == (512, 512), im.size
           im.save('favicon.ico', format='ICO', sizes=[(64, 64), (48, 48), (32, 32), (16, 16)])
