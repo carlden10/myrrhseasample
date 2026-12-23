@@ -7,28 +7,25 @@
    /products.json endpoint. Static cards remain as a fallback. */
 (function(){
 'use strict';
-var STORE_DOMAIN='pume6h-he.myshopify.com';
+var STORE_DOMAINS=['pume6h-he.myshopify.com','myrrh-sea-mercantile.myshopify.com'];
 var STOREFRONT_TOKEN='7fbc4d9f74bc2476d0a45a2df8e23771';
-var API_VERSION='2025-10';
+var API_VERSION='2026-10';
 var SHOP='https://myrrhseamercantile.com';
 var MODES=['hover','slider','fade'];
 var LABELS={hover:'Hover',slider:'Slider',fade:'Fade'};
-var QUERY='query Products($first:Int!){products(first:$first){nodes{title handle description productType availableForSale featuredImage{url altText} images(first:6){nodes{url altText}} options{name optionValues{name}} variants(first:20){nodes{title availableForSale price{amount currencyCode} compareAtPrice{amount currencyCode}}}}}}';
+var QUERY='{products(first:100){nodes{title handle description productType availableForSale featuredImage{url altText} images(first:6){nodes{url altText}} variants(first:20){nodes{title availableForSale price{amount currencyCode} compareAtPrice{amount currencyCode}}}}}}';
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function money(v){var n=parseFloat(v);return isNaN(n)?'':'$'+n.toFixed(2);}
 function imgSrc(im){return typeof im==='string'?im:(im&&(im.src||im.url))||'';}
 function normalize(p){
   var images=((p.images&&p.images.nodes)||[]).map(function(im){return{src:im.url,alt:im.altText||p.title};});
   if(!images.length&&p.featuredImage)images=[{src:p.featuredImage.url,alt:p.featuredImage.altText||p.title}];
-  return{title:p.title,handle:p.handle,body_html:p.description||'',product_type:p.productType||'',images:images,
-    options:(p.options||[]).map(function(o){return{name:o.name,values:(o.optionValues||[]).map(function(v){return v.name;})};}),
+  return{title:p.title,handle:p.handle,body_html:p.description||'',product_type:p.productType||'',images:images,options:[],
     variants:((p.variants&&p.variants.nodes)||[]).map(function(v){return{title:v.title,available:!!v.availableForSale,price:v.price?v.price.amount:null,compare_at_price:v.compareAtPrice?v.compareAtPrice.amount:null};})};
 }
 function sizes(p){
-  var o=(p.options||[]).filter(function(x){return /size/i.test(x.name);})[0];
-  if(o&&o.values&&o.values.length)return o.values;
   var seen={},out=[];
-  (p.variants||[]).forEach(function(v){var t=v.title;if(t&&t!=='Default Title'&&!seen[t]){seen[t]=1;out.push(t);}});
+  (p.variants||[]).forEach(function(v){var t=(v.title||'').split(' / ')[0];if(t&&t!=='Default Title'&&!seen[t]){seen[t]=1;out.push(t);}});
   return out;
 }
 function card(p,i){
@@ -88,17 +85,28 @@ function render(products){
   }
   return true;
 }
-fetch('https://'+STORE_DOMAIN+'/api/'+API_VERSION+'/graphql.json',{
-  method:'POST',
-  headers:{'Content-Type':'application/json','X-Shopify-Storefront-Access-Token':STOREFRONT_TOKEN},
-  body:JSON.stringify({query:QUERY,variables:{first:100}})
-})
-.then(function(r){if(!r.ok)throw new Error('Shopify '+r.status);return r.json();})
-.then(function(d){
-  if(d.errors&&d.errors.length)throw new Error(d.errors.map(function(e){return e.message;}).join('; '));
-  var nodes=(d.data&&d.data.products&&d.data.products.nodes)||[];
-  if(!render(nodes.map(normalize)))throw new Error('No Shopify products');
+function fetchFrom(domain){
+  return fetch('https://'+domain+'/api/'+API_VERSION+'/graphql.json',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','X-Shopify-Storefront-Access-Token':STOREFRONT_TOKEN},
+    body:JSON.stringify({query:QUERY})
+  }).then(function(r){if(!r.ok)throw new Error(domain+' Shopify '+r.status);return r.json();})
+  .then(function(d){
+    if(d.errors&&d.errors.length)throw new Error(domain+' '+d.errors.map(function(e){return e.message;}).join('; '));
+    var nodes=(d.data&&d.data.products&&d.data.products.nodes)||[];
+    if(!nodes.length)throw new Error(domain+' returned no products');
+    return nodes;
+  });
+}
+fetchFrom(STORE_DOMAINS[0])
+.catch(function(){return fetchFrom(STORE_DOMAINS[1]);})
+.then(function(nodes){
+  if(!render(nodes.map(normalize)))throw new Error('No Shopify products with images');
   console.info('[Myrrh] Live Shopify products loaded via Storefront API:',nodes.length);
 })
-.catch(function(e){console.info('[Myrrh] Shopify sync unavailable, showing static products.',e&&e.message);});
+.catch(function(e){
+  console.info('[Myrrh] Shopify sync unavailable, showing static products.',e&&e.message);
+  var count=document.querySelector('.s-count');
+  if(count)count.textContent='Shopify sync error: '+(e&&e.message);
+});
 })();
