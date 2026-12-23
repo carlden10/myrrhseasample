@@ -1158,3 +1158,7 @@ img{max-width:100%;}
  .s-head{padding-top:36px;}
 }
 @media(max-height:520px) and (orientation:landscape){.hn-l{display:none;}.hn-c img{height:42px;max-width:180px;}.hdr-g{padding:10px 20px;}}
+
+/* Shopify-synced cards */
+.pc-link{position:absolute;inset:0;z-index:1;}
+.pc-img .demo-tag,.pc-img .pc-plus,.pc-img .pc-arrow,.pc-img .pc-dots,.pc-img .pc-sizes{z-index:3;}
