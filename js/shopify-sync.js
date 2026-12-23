@@ -74,7 +74,7 @@ function render(products){
   if(!products.length)return false;
   var grid=document.querySelector('.prod-grid');
   if(grid){grid.innerHTML=products.map(card).join('');init(grid);}
-  var count=document.querySelector('.s-count');
+  var count=document.querySelector('.shop-count,.s-count');
   if(count)count.textContent=products.length+' products';
   var track=document.querySelector('.h-track');
   if(track){track.innerHTML=products.slice(0,8).map(function(p,i){return card(p,i+3);}).join('');init(track);}
@@ -83,7 +83,7 @@ function render(products){
     var panels=products.slice(0,6).map(function(p){return'<figure class="strip-panel"><img src="'+esc(imgSrc(p.images[0]))+'" alt="'+esc(p.title)+'" loading="lazy"></figure>';}).join('');
     runner.innerHTML=panels+panels;
   }
-  return true;
+  var cta=document.querySelector('.shopify-cta p');if(cta)cta.textContent='Live products & pricing synced from Shopify';return true;
 }
 function fetchFrom(domain){
   return fetch('https://'+domain+'/api/'+API_VERSION+'/graphql.json',{
@@ -106,7 +106,7 @@ fetchFrom(STORE_DOMAINS[0])
 })
 .catch(function(e){
   console.info('[Myrrh] Shopify sync unavailable, showing static products.',e&&e.message);
-  var count=document.querySelector('.s-count');
+  var count=document.querySelector('.shop-count,.s-count');
   if(count)count.textContent='Shopify sync error: '+(e&&e.message);
 });
 })();
