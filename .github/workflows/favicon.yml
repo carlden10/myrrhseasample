@@ -1,9 +1,10 @@
-name: Generate favicon from logo
+name: Generate favicon from favicon.svg
 on:
   workflow_dispatch:
   push:
     paths:
-      - images/newlogo.png
+      - favicon.svg
+      - .github/workflows/favicon.yml
 permissions:
   contents: write
 jobs:
@@ -11,14 +12,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Crop square site mark from logo
+      - name: Generate favicon.png and favicon.ico from favicon.svg
         run: |
-          convert images/newlogo.png -crop 258x258+0+0 +repage -background white -flatten -resize 512x512 favicon.png
-          convert favicon.png -define icon:auto-resize=64,48,32,16 favicon.ico
+          python3 -m pip install --quiet cairosvg pillow
+          python3 - <<'PY'
+          import cairosvg
+          from PIL import Image
+          cairosvg.svg2png(url='favicon.svg', write_to='favicon.png', output_width=512, output_height=512)
+          im = Image.open('favicon.png').convert('RGBA')
+          assert im.size == (512, 512), im.size
+          im.save('favicon.ico', format='ICO', sizes=[(64, 64), (48, 48), (32, 32), (16, 16)])
+          print('favicon.png', im.size)
+          PY
+          ls -l favicon.png favicon.ico
       - name: Commit favicon
         run: |
           git config user.name github-actions
           git config user.email github-actions@github.com
           git add favicon.png favicon.ico
-          git diff --cached --quiet || git commit -m "Generate favicon from logo"
+          git diff --cached --quiet || git commit -m "Generate favicon.png and favicon.ico from favicon.svg"
           git push
