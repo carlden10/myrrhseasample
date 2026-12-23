@@ -29,7 +29,7 @@
     return '<article class="pc"><div class="pc-img" data-mode="'+mode+'">'
       +'<a class="pc-link" href="'+SHOP+'/products/'+esc(p.handle)+'" target="_blank" rel="noopener" aria-label="'+esc(p.title)+' on Shopify"></a>'
       +'<span class="demo-tag">'+LABELS[mode]+'</span>'
-      +'<div class="pc-stack">'+layers+'</div>'+arrows
+      +'<div class="'+(mode==='slider'?'pc-track':'pc-stack')+'">'+layers+'</div>'+arrows
       +'<button class="pc-plus" type="button" aria-label="Quick add '+esc(p.title)+'">+</button>'
       +(sz?'<div class="pc-sizes">'+sz+'</div>':'')
       +'</div><div class="pc-info"><h3 class="pc-name">'+esc(p.title)+'</h3>'
@@ -37,9 +37,9 @@
   }
   function init(scope){
     scope.querySelectorAll('.pc-img').forEach(function(box){
-      var imgs=box.querySelectorAll('.pc-stack img');if(imgs.length<2)return;
+      var imgs=box.querySelectorAll('.pc-stack img,.pc-track img');if(imgs.length<2)return;var track=box.querySelector('.pc-track');
       var mode=box.getAttribute('data-mode'),idx=0;
-      function show(n){idx=(n+imgs.length)%imgs.length;imgs.forEach(function(im,j){im.classList.toggle('on',j===idx);});box.querySelectorAll('.pc-dot').forEach(function(d,j){d.classList.toggle('on',j===idx);});}
+      function show(n){idx=(n+imgs.length)%imgs.length;if(track)track.style.transform='translateX(-'+(idx*100)+'%)';else imgs.forEach(function(im,j){im.style.opacity=j===idx?'1':'0';});box.querySelectorAll('.pc-dot').forEach(function(d,j){d.classList.toggle('on',j===idx);});}
       show(0);
       if(mode==='hover'){
         box.addEventListener('mouseenter',function(){show(1);});
