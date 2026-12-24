@@ -1172,3 +1172,16 @@ body.shop-home .cin{order:-1;}
 .pc-swatches{display:flex;gap:6px;align-items:center;margin-top:8px;min-height:14px;}
 .pc-swatches .sw{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.28);display:inline-block;flex:0 0 auto;box-sizing:border-box;}
 @media(max-width:640px){.pc-swatches{gap:5px;margin-top:6px;}.pc-swatches .sw{width:12px;height:12px;}}
+
+body.shop-home .page-offset{display:contents;}
+body.shop-home .cin{order:-1;margin-top:74px;}
+body.shop-home .page-head{order:0;}
+body.shop-home main{order:1;}
+body.shop-home footer{order:2;}
+.ft-col li:empty{display:none;}
+
+
+
+
+
+
