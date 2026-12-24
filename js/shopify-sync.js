@@ -35,7 +35,7 @@ function card(p,i){
   var cols=colors(p);var dots=cols.length?'<div class="pc-swatches" role="img" aria-label="Available colors: '+esc(cols.join(', '))+'">'+cols.map(function(c){return'<span class="sw" style="background:'+colorCss(c)+'"></span>';}).join('')+'</div>':'';
   
   return'<article class="pc"><div class="pc-img" data-mode="'+mode+'">'
-    +'<a class="pc-link" href="'+SHOP+'/products/'+esc(p.handle)+'" target="_blank" rel="noopener" aria-label="'+esc(p.title)+' on Shopify"></a>'
+    +'<a class="pc-link" href="'+SHOP+'/products/'+esc(p.handle)+'" target="_blank" rel="noopener" aria-label="'+esc(p.title)+'"></a>'
     
     +'<div class="pc-stack">'+layers+'</div>'
     
@@ -58,7 +58,7 @@ function render(products){
     var panels=products.slice(0,6).map(function(p){return'<figure class="strip-panel"><img src="'+esc(imgSrc(p.images[0]))+'" alt="'+esc(p.title)+'" loading="lazy"></figure>';}).join('');
     runner.innerHTML=panels+panels;
   }
-  var cta=document.querySelector('.shopify-cta p');if(cta)cta.textContent='Live products & pricing synced from Shopify';return true;
+  var cta=document.querySelector('.shopify-cta p');if(cta)cta.textContent='Live products & pricing';return true;
 }
 function fetchFrom(domain){
   return fetch('https://'+domain+'/api/'+API_VERSION+'/graphql.json',{
