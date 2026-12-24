@@ -1162,3 +1162,13 @@ img{max-width:100%;}
 /* Shopify-synced cards */
 .pc-link{position:absolute;inset:0;z-index:1;}
 .pc-img .demo-tag,.pc-img .pc-plus,.pc-img .pc-arrow,.pc-img .pc-dots,.pc-img .pc-sizes{z-index:3;}
+
+/* Home = former Shop page: cinematic image (was at the bottom) at the top. */
+body.shop-home{display:flex;flex-direction:column;}
+body.shop-home .page-offset{order:-2;}
+body.shop-home .cin{order:-1;}
+/* Product cards: hover effect only; no tags, arrows, dots, quick-add or size choices. */
+.pc .demo-tag,.pc .pc-arrow,.pc .pc-dots,.pc .pc-plus,.pc .pc-sizes{display:none !important;}
+.pc-swatches{display:flex;gap:6px;align-items:center;margin-top:8px;min-height:14px;}
+.pc-swatches .sw{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.28);display:inline-block;flex:0 0 auto;box-sizing:border-box;}
+@media(max-width:640px){.pc-swatches{gap:5px;margin-top:6px;}.pc-swatches .sw{width:12px;height:12px;}}
