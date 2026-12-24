@@ -11,9 +11,9 @@ var STORE_DOMAINS=['pume6h-he.myshopify.com','myrrh-sea-mercantile.myshopify.com
 var STOREFRONT_TOKEN='7fbc4d9f74bc2476d0a45a2df8e23771';
 var API_VERSION='2026-10';
 var SHOP='https://myrrhseamercantile.com';
-var MODES=['hover','slider','fade'];
-var LABELS={hover:'Hover',slider:'Slider',fade:'Fade'};
-var QUERY='{products(first:100){nodes{title handle description productType availableForSale featuredImage{url altText} images(first:6){nodes{url altText}} variants(first:20){nodes{title availableForSale price{amount currencyCode} compareAtPrice{amount currencyCode}}}}}}';
+
+
+var QUERY='{products(first:100){nodes{title handle description productType availableForSale featuredImage{url altText} images(first:6){nodes{url altText}} variants(first:50){nodes{title availableForSale selectedOptions{name value} price{amount currencyCode} compareAtPrice{amount currencyCode}}}}}}';
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function money(v){var n=parseFloat(v);return isNaN(n)?'':'$'+n.toFixed(2);}
 function imgSrc(im){return typeof im==='string'?im:(im&&(im.src||im.url))||'';}
@@ -21,54 +21,29 @@ function normalize(p){
   var images=((p.images&&p.images.nodes)||[]).map(function(im){return{src:im.url,alt:im.altText||p.title};});
   if(!images.length&&p.featuredImage)images=[{src:p.featuredImage.url,alt:p.featuredImage.altText||p.title}];
   return{title:p.title,handle:p.handle,body_html:p.description||'',product_type:p.productType||'',images:images,options:[],
-    variants:((p.variants&&p.variants.nodes)||[]).map(function(v){return{title:v.title,available:!!v.availableForSale,price:v.price?v.price.amount:null,compare_at_price:v.compareAtPrice?v.compareAtPrice.amount:null};})};
+    variants:((p.variants&&p.variants.nodes)||[]).map(function(v){return{title:v.title,selectedOptions:v.selectedOptions||[],available:!!v.availableForSale,price:v.price?v.price.amount:null,compare_at_price:v.compareAtPrice?v.compareAtPrice.amount:null};})};
 }
-function sizes(p){
-  var seen={},out=[];
-  (p.variants||[]).forEach(function(v){var t=(v.title||'').split(' / ')[0];if(t&&t!=='Default Title'&&!seen[t]){seen[t]=1;out.push(t);}});
-  return out;
-}
+function colors(p){var seen={},out=[];(p.variants||[]).forEach(function(v){(v.selectedOptions||[]).forEach(function(o){if(/colou?r/i.test(o.name||'')&&o.value&&!seen[o.value]){seen[o.value]=1;out.push(o.value);}});});return out;} function colorCss(c){var k=String(c).toLowerCase();var pairs=[['black','#111111'],['charcoal','#3a3a3a'],['white','#ffffff'],['cream','#f2ead8'],['natural','#e8ddc8'],['sand','#d6c29a'],['beige','#d9c7a7'],['tan','#c8a87a'],['brown','#6f4a2f'],['navy','#1f2a44'],['royal','#2f5aa6'],['blue','#2f5aa6'],['forest','#2e5339'],['olive','#6b7043'],['green','#3d6b4f'],['maroon','#6e2434'],['burgundy','#6e2434'],['red','#b03a2e'],['pink','#e7a7b8'],['purple','#6c4a8a'],['orange','#d97a2b'],['yellow','#e5c84b'],['gold','#c9a227'],['silver','#c0c0c0'],['grey','#9a9a9a'],['gray','#9a9a9a'],['ash','#c9c9c9']];for(var i=0;i<pairs.length;i++){if(k.indexOf(pairs[i][0])>-1)return pairs[i][1];}return '#999999';}
+function colorCss(c){var k=String(c).toLowerCase();var pairs=[['black','#111111'],['charcoal','#3a3a3a'],['white','#ffffff'],['cream','#f2ead8'],['natural','#e8ddc8'],['sand','#d6c29a'],['beige','#d9c7a7'],['tan','#c8a87a'],['brown','#6f4a2f'],['navy','#1f2a44'],['royal','#2f5aa6'],['blue','#2f5aa6'],['forest','#2e5339'],['olive','#6b7043'],['green','#3d6b4f'],['maroon','#6e2434'],['burgundy','#6e2434'],['red','#b03a2e'],['pink','#e7a7b8'],['purple','#6c4a8a'],['orange','#d97a2b'],['yellow','#e5c84b'],['gold','#c9a227'],['silver','#c0c0c0'],['grey','#9a9a9a'],['gray','#9a9a9a'],['ash','#c9c9c9']];for(var i=0;i<pairs.length;i++){if(k.indexOf(pairs[i][0])>-1)return pairs[i][1];}return '#999999';}
 function card(p,i){
-  var mode=MODES[Math.floor(i/3)%3];
+  var mode='hover';
   var imgs=(p.images||[]).slice(0,6);
   if(!imgs.length)return'';
   var v=(p.variants||[])[0]||{};
   var price=money(v.price),old=v.compare_at_price&&parseFloat(v.compare_at_price)>parseFloat(v.price)?money(v.compare_at_price):'';
   var layers=imgs.map(function(im,j){return'<img src="'+esc(imgSrc(im))+'" alt="'+esc(p.title)+' — photo '+(j+1)+'" loading="lazy">';}).join('');
-  var sz=sizes(p).map(function(s){return'<button class="pc-sz" type="button">'+esc(s)+'</button>';}).join('');
-  var arrows=mode==='slider'&&imgs.length>1?'<button class="pc-arrow prev" type="button" aria-label="Previous photo">&#8249;</button><button class="pc-arrow next" type="button" aria-label="Next photo">&#8250;</button>':'';
+  var cols=colors(p);var dots=cols.length?'<div class="pc-swatches" role="img" aria-label="Available colors: '+esc(cols.join(', '))+'">'+cols.map(function(c){return'<span class="sw" style="background:'+colorCss(c)+'"></span>';}).join('')+'</div>':'';
+  
   return'<article class="pc"><div class="pc-img" data-mode="'+mode+'">'
     +'<a class="pc-link" href="'+SHOP+'/products/'+esc(p.handle)+'" target="_blank" rel="noopener" aria-label="'+esc(p.title)+' on Shopify"></a>'
-    +'<span class="demo-tag">'+LABELS[mode]+'</span>'
-    +'<div class="'+(mode==='slider'?'pc-track':'pc-stack')+'">'+layers+'</div>'+arrows
-    +'<button class="pc-plus" type="button" aria-label="Quick add '+esc(p.title)+'">+</button>'
-    +(sz?'<div class="pc-sizes">'+sz+'</div>':'')
+    
+    +'<div class="pc-stack">'+layers+'</div>'
+    
+    
     +'</div><div class="pc-info"><h3 class="pc-name">'+esc(p.title)+'</h3>'
-    +'<div class="pc-price">'+(old?'<span class="pc-old">'+old+'</span> <span class="pc-sale">'+price+'</span>':price)+'</div></div></article>';
+    +'<div class="pc-price">'+(old?'<span class="pc-old">'+old+'</span> <span class="pc-sale">'+price+'</span>':price)+'</div>'+dots+'</div></article>';
 }
-function init(scope){
-  scope.querySelectorAll('.pc-img').forEach(function(box){
-    var imgs=box.querySelectorAll('.pc-stack img,.pc-track img');if(imgs.length<2)return;var track=box.querySelector('.pc-track');
-    var mode=box.getAttribute('data-mode'),idx=0;
-    function show(n){idx=(n+imgs.length)%imgs.length;if(track)track.style.transform='translateX(-'+(idx*100)+'%)';else imgs.forEach(function(im,j){im.style.opacity=j===idx?'1':'0';});}
-    show(0);
-    if(mode==='hover'){
-      box.addEventListener('mouseenter',function(){show(1);});
-      box.addEventListener('mouseleave',function(){show(0);});
-      box.addEventListener('click',function(e){if(e.target.closest('button,a'))return;show(idx?0:1);});
-    }else if(mode==='slider'){
-      var prev=box.querySelector('.prev'),next=box.querySelector('.next');
-      if(prev)prev.addEventListener('click',function(){show(idx-1);});
-      if(next)next.addEventListener('click',function(){show(idx+1);});
-      box.querySelectorAll('.pc-dot').forEach(function(d,j){d.addEventListener('click',function(){show(j);});});
-      var x0=null;
-      box.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
-      box.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>30)show(idx+(dx<0?1:-1));x0=null;},{passive:true});
-    }else if(mode==='fade'){
-      setInterval(function(){if(!document.hidden)show(idx+1);},3200);
-    }
-  });
-}
+function init(scope){scope.querySelectorAll('.pc-img').forEach(function(box){box.setAttribute('data-mode','hover');box.querySelectorAll('.demo-tag,.pc-arrow,.pc-dots,.pc-plus,.pc-sizes').forEach(function(el){el.remove();});var track=box.querySelector('.pc-track');if(track){track.classList.remove('pc-track');track.classList.add('pc-stack');track.style.transform='';}var imgs=box.querySelectorAll('.pc-stack img');if(imgs.length<2)return;function show(n){imgs.forEach(function(im,j){im.style.opacity=j===n?'1':'0';});}show(0);box.addEventListener('mouseenter',function(){show(1);});box.addEventListener('mouseleave',function(){show(0);});box.addEventListener('focusin',function(){show(1);});box.addEventListener('focusout',function(){show(0);});});}
 function render(products){
   products=products.filter(function(p){return p.images&&p.images.length&&!/^example product/i.test(p.title||'');});
   if(!products.length)return false;
