@@ -893,7 +893,7 @@ body.page-contact #hdr .h-ham span { background: #161616 !important; }
   margin: 0 auto 3rem;
 }
 .ft-logo img { height: 28px; margin-bottom: 1.2rem; filter: brightness(0) invert(1); }
-.ft-logo p { font-size: 13px; color: rgba(255,255,255,0.38); max-width: 240px; line-height: 1.75; }
+.ft-logo p { font-size: 13px; color: rgba(255,255,255,0.38); max-width: 360px; line-height: 1.75; }
 .ft-col h5 { font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.28); margin-bottom: 1.2rem; }
 .ft-col li { margin-bottom: 8px; }
 .ft-col a { font-size: 13px; color: rgba(255,255,255,0.5); transition: color 0.2s; }
