@@ -14,7 +14,7 @@ var SHOP='https://myrrhseamercantile.com';
 
 
 var QUERY='{products(first:100){nodes{title handle description productType availableForSale featuredImage{url altText} images(first:6){nodes{url altText}} variants(first:50){nodes{title availableForSale selectedOptions{name value} price{amount currencyCode} compareAtPrice{amount currencyCode}}}}}}';
-function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+var ALL_QUERY=QUERY;QUERY='{collection(handle:"website-order"){title '+QUERY.slice(1,-1).replace('products(first:100)','products(first:100,sortKey:COLLECTION_DEFAULT)')+'}}';function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function money(v){var n=parseFloat(v);return isNaN(n)?'':'$'+n.toFixed(2);}
 function imgSrc(im){return typeof im==='string'?im:(im&&(im.src||im.url))||'';}
 function normalize(p){
@@ -46,7 +46,7 @@ function card(p,i){
 function init(scope){scope.querySelectorAll('.pc-img').forEach(function(box){box.setAttribute('data-mode','hover');box.querySelectorAll('.demo-tag,.pc-arrow,.pc-dots,.pc-plus,.pc-sizes').forEach(function(el){el.remove();});var track=box.querySelector('.pc-track');if(track){track.classList.remove('pc-track');track.classList.add('pc-stack');track.style.transform='';}var imgs=box.querySelectorAll('.pc-stack img');if(imgs.length<2)return;function show(n){imgs.forEach(function(im,j){im.style.opacity=j===n?'1':'0';});}show(0);box.addEventListener('mouseenter',function(){show(1);});box.addEventListener('mouseleave',function(){show(0);});box.addEventListener('focusin',function(){show(1);});box.addEventListener('focusout',function(){show(0);});});}
 function render(products){
   products=products.filter(function(p){return p.images&&p.images.length&&!/^example product/i.test(p.title||'');});
-  if(!products.length)return false; products=products.map(function(p,i){var t=((p.title||'')+' '+(p.product_type||'')).toLowerCase();var r=/hood/.test(t)&&!/sleeveless|tank/.test(t)?0:/hood/.test(t)?1:/tee|t-shirt|t shirt/.test(t)?2:/tank/.test(t)?3:4;return{p:p,i:i,r:r};}).sort(function(a,b){return a.r-b.r||a.i-b.i;}).map(function(x){return x.p;});
+  if(!products.length)return false;var ol=document.querySelector('[data-order-list]');if(ol)ol.innerHTML=products.map(function(p,i){return '<li><b>'+(i+1)+'.</b> '+esc(p.title)+'</li>';}).join('');
   var grid=document.querySelector('.prod-grid');
   if(grid){grid.innerHTML=products.map(card).join('');init(grid);}
   var count=document.querySelector('.shop-count,.s-count');
@@ -68,7 +68,7 @@ function fetchFrom(domain){
   }).then(function(r){if(!r.ok)throw new Error(domain+' Shopify '+r.status);return r.json();})
   .then(function(d){
     if(d.errors&&d.errors.length)throw new Error(domain+' '+d.errors.map(function(e){return e.message;}).join('; '));
-    var nodes=(d.data&&d.data.products&&d.data.products.nodes)||[];
+    var nodes=(d.data&&((d.data.collection&&d.data.collection.products&&d.data.collection.products.nodes)||(d.data.products&&d.data.products.nodes)))||[];if(!nodes.length&&QUERY!==ALL_QUERY){QUERY=ALL_QUERY;return fetchFrom(domain);}
     if(!nodes.length)throw new Error(domain+' returned no products');
     return nodes;
   });
