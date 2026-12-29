@@ -46,7 +46,7 @@ function card(p,i){
 function init(scope){scope.querySelectorAll('.pc-img').forEach(function(box){box.setAttribute('data-mode','hover');box.querySelectorAll('.demo-tag,.pc-arrow,.pc-dots,.pc-plus,.pc-sizes').forEach(function(el){el.remove();});var track=box.querySelector('.pc-track');if(track){track.classList.remove('pc-track');track.classList.add('pc-stack');track.style.transform='';}var imgs=box.querySelectorAll('.pc-stack img');if(imgs.length<2)return;function show(n){imgs.forEach(function(im,j){im.style.opacity=j===n?'1':'0';});}show(0);box.addEventListener('mouseenter',function(){show(1);});box.addEventListener('mouseleave',function(){show(0);});box.addEventListener('focusin',function(){show(1);});box.addEventListener('focusout',function(){show(0);});});}
 function render(products){
   products=products.filter(function(p){return p.images&&p.images.length&&!/^example product/i.test(p.title||'');});
-  if(!products.length)return false;
+  if(!products.length)return false; products=products.map(function(p,i){var t=((p.title||'')+' '+(p.product_type||'')).toLowerCase();var r=/hood/.test(t)&&!/sleeveless|tank/.test(t)?0:/hood/.test(t)?1:/tee|t-shirt|t shirt/.test(t)?2:/tank/.test(t)?3:4;return{p:p,i:i,r:r};}).sort(function(a,b){return a.r-b.r||a.i-b.i;}).map(function(x){return x.p;});
   var grid=document.querySelector('.prod-grid');
   if(grid){grid.innerHTML=products.map(card).join('');init(grid);}
   var count=document.querySelector('.shop-count,.s-count');
