@@ -10,7 +10,7 @@
 var STORE_DOMAINS=['pume6h-he.myshopify.com','myrrh-sea-mercantile.myshopify.com'];
 var STOREFRONT_TOKEN='7fbc4d9f74bc2476d0a45a2df8e23771';
 var API_VERSION='2026-10';
-var SHOP='https://myrrhseamercantile.com';
+var SHOP='https://shop.myrrhseamercantile.com';
 
 
 var QUERY='{products(first:100){nodes{title handle description productType availableForSale featuredImage{url altText} options{name optionValues{name swatch{color image{previewImage{url}}}}} images(first:6){nodes{url altText}} variants(first:50){nodes{title availableForSale image{url} selectedOptions{name value} price{amount currencyCode} compareAtPrice{amount currencyCode}}}}}}';
